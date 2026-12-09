@@ -540,7 +540,8 @@ h2{font-size:clamp(28px,3.4vw,52px);line-height:1.1}
   var io = new IntersectionObserver(function (entries) {
     var i = 0;
     entries.forEach(function (e) {
-      if (!e.isIntersecting) return;
+      // Ook tonen wat al boven het scherm ligt (snel doorgescrold), zodat er nooit iets onzichtbaar blijft.
+      if (!e.isIntersecting && e.boundingClientRect.top >= 0) return;
       e.target.style.setProperty('--d', (i++ * 80) + 'ms');
       e.target.classList.add('is-in');
       io.unobserve(e.target);
